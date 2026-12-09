@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results tab, Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#f6f6fa; --paper:#fff; --ink:#161a35; --ink2:#3d4163; --muted:#7a7d96; --line:#e7e6f0; --wash:#f3f2f9;
+  --violet:#5035e3; --lav:#efeafe; --lav2:#d9cffc; --pink:#e5506c;
+  --good:#178a60; --goodbg:#e4f5ec; --ig:#e1306c; --tt:#161a35;
+  --grad:linear-gradient(90deg,#4f7cf7,#8b5cf6 50%,#e07aa8);
+  --shadow:0 1px 2px rgba(22,26,53,.04),0 18px 40px -22px rgba(22,26,53,.18);
+  --lift:0 2px 4px rgba(10,12,30,.12),0 26px 50px -18px rgba(10,12,30,.55);
+  --f:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.9,.25,1.15);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.top h4{margin:0;font-size:14px;color:var(--muted);font-weight:600}
+.top a{font-size:13px;color:var(--violet);font-weight:600;text-decoration:none}
+
+/* ---- Brand Portal frame ---- */
+.frame{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:16px 28px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar b{color:var(--ink);font-weight:600}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#4f7cf7,#8b5cf6 55%,#e07aa8);flex:none}
+.tabs{display:flex;gap:28px;padding:0 28px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.tabs span{padding:14px 0;cursor:default}
+.tabs .on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.page{background:var(--bg);padding:24px 28px 28px}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.phead h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.phead p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:8px}
+.btn{font:600 13px var(--f);padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---- The poster ---- */
+.poster{position:relative;height:690px;border-radius:26px;overflow:hidden;background:#1b1f3d;isolation:isolate;box-shadow:0 30px 60px -36px rgba(22,26,53,.6)}
+.collage{position:absolute;left:-22%;top:-38%;width:150%;height:180%;transform:rotate(-9deg);display:flex;gap:14px;z-index:0}
+.ccol{display:flex;flex-direction:column;gap:14px;flex:1;animation:drift 60s linear infinite}
+.ccol:nth-child(even){margin-top:-90px;animation-direction:reverse;animation-duration:70s}
+.ccol:nth-child(3n){margin-top:-170px}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-12%)}}
+.ct{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#2a2f55;flex:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.ct img{width:100%;height:100%;object-fit:cover;display:block}
+.ct .pl{position:absolute;left:7px;bottom:7px;background:rgba(255,255,255,.95);border-radius:999px;font-size:10px;font-weight:700;padding:3px 7px 3px 6px;display:flex;align-items:center;gap:5px;color:var(--ink)}
+.ct .pl i{width:6px;height:6px;border-radius:50%}
+.ct .nm{position:absolute;left:8px;top:7px;color:#fff;font-size:10.5px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.ct.rec{background:#efeafe;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:9/12}
+.ct.rec b{font-size:12px;line-height:1.3;color:var(--ink)}
+.ct.rec small{font-size:10.5px;color:var(--muted);line-height:1.35}
+.ct.rec span{align-self:flex-start;font-size:9.5px;font-weight:700;color:var(--violet);background:var(--lav);border-radius:6px;padding:2px 6px}
+.ct.plain{background:linear-gradient(160deg,#cfc6f3,#9d8de6)}
+.ct.story{background:linear-gradient(160deg,#ff9a8b,#ff6a88 45%,#a855f7)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,rgba(22,26,53,.05) 0%,rgba(22,26,53,.35) 60%,rgba(22,26,53,.7) 100%),
+             linear-gradient(90deg,rgba(22,26,53,.55) 0%,rgba(22,26,53,0) 45%,rgba(22,26,53,0) 70%,rgba(22,26,53,.4) 100%)}
+
+/* stickers */
+.stk{position:absolute;z-index:3;animation:slap .7s var(--ease) both;transform:rotate(var(--r,0deg))}
+@keyframes slap{0%{opacity:0;transform:rotate(var(--r,0deg)) scale(1.25) translateY(-10px)}100%{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
+
+/* headline */
+.head{left:38px;top:40px;width:440px;--r:-2.2deg;animation-delay:.15s;background:#fff;border-radius:22px;padding:24px 26px 22px;box-shadow:var(--lift)}
+.head .kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin:0 0 6px}
+.head h2{margin:0;font-size:104px;line-height:.88;letter-spacing:-.06em;font-weight:900}
+.head h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
+.head h2 span{display:block;font-size:44px;letter-spacing:-.04em;margin-top:4px;color:var(--ink)}
+.head p{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
+.mix{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.mix span{font-size:12px;font-weight:600;color:var(--ink2);background:var(--wash);border-radius:999px;padding:5px 10px}
+
+/* featured stack + views label on the seam */
+.feat{left:528px;top:46px;width:226px;height:402px;--r:2deg;animation-delay:.05s}
+.feat .card{position:absolute;inset:0;border-radius:20px;overflow:hidden;border:4px solid #fff;box-shadow:var(--lift);background:#333}
+.feat .card img{width:100%;height:100%;object-fit:cover;display:block}
+.feat .b1{transform:rotate(-9deg) translate(-34px,10px)}
+.feat .b2{transform:rotate(8deg) translate(30px,6px)}
+.feat .who{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.6)}
+.feat .who i{width:7px;height:7px;border-radius:50%;background:var(--ig);box-shadow:0 0 0 2px #fff}
+.views{left:476px;top:404px;width:330px;--r:-1.5deg;animation-delay:.45s;background:var(--ink);color:#fff;border-radius:999px;padding:14px 26px 14px 22px;display:flex;align-items:center;gap:14px;box-shadow:var(--lift)}
+.views .eye{width:44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none}
+.views b{display:block;font-size:40px;font-weight:900;letter-spacing:-.045em;line-height:1}
+.views small{display:block;font-size:12.5px;color:#c9c8dc;margin-top:3px}
+.vfoot{left:520px;top:492px;width:262px;--r:-1.5deg;animation-delay:.6s;background:rgba(255,255,255,.95);color:var(--ink2);border-radius:12px;padding:8px 12px;font-size:11.5px;line-height:1.4;box-shadow:var(--lift)}
+
+/* comment bubble */
+.bub{left:792px;top:250px;width:250px;--r:3deg;animation-delay:.75s}
+.bub .in{position:relative;background:#fff;border-radius:20px 20px 20px 6px;padding:14px 16px 14px;box-shadow:var(--lift);min-height:132px}
+.bub .in:after{content:"";position:absolute;left:-10px;bottom:10px;width:22px;height:22px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%);border-radius:0 0 6px 0}
+.bub .who{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.bub .who i{width:20px;height:20px;border-radius:50%;flex:none;transition:background .4s}
+.bub .who b{margin-left:auto;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px}
+.bub .who b:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tt)}
+.bub q{display:block;quotes:none;font-size:15px;line-height:1.42;font-weight:500;color:var(--ink);transition:opacity .35s,transform .35s}
+.bub q.out{opacity:0;transform:translateY(6px)}
+.bub .tag{position:absolute;right:-8px;top:-14px;background:var(--pink);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;box-shadow:0 8px 16px -8px rgba(229,80,108,.8);--r:6deg;transform:rotate(6deg)}
+.bub .pips{display:flex;gap:5px;margin-top:10px}
+.bub .pips i{width:6px;height:6px;border-radius:50%;background:var(--line);cursor:pointer}
+.bub .pips i.on{background:var(--violet)}
+
+/* 23 round sticker */
+.rx{right:36px;top:30px;width:184px;height:184px;--r:8deg;animation-delay:.9s;border-radius:50%;background:var(--violet);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--lift),inset 0 0 0 6px rgba(255,255,255,.18)}
+.rx b{font-size:66px;font-weight:900;letter-spacing:-.05em;line-height:.9}
+.rx span{font-size:12px;font-weight:600;line-height:1.3;max-width:120px;margin-top:4px}
+.rx em{font-style:normal;margin-top:7px;font-size:11px;font-weight:700;background:#fff;color:var(--violet);border-radius:999px;padding:3px 9px}
+
+/* Katie's paper note */
+.katie{left:46px;bottom:40px;width:392px;--r:1.6deg;animation-delay:1.05s;background:#fffdf8;border-radius:6px 6px 16px 16px;padding:22px 22px 18px;box-shadow:var(--lift);font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.katie:before{content:"";position:absolute;left:50%;top:-12px;width:110px;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgba(217,207,252,.85);border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.katie .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.katie .av{width:32px;height:32px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.katie .hd b{color:var(--ink);font-size:13px;display:block}
+.katie .hd small{font-size:11.5px;color:var(--muted)}
+.katie .cta{margin-top:12px;display:flex;gap:8px}
+.katie .cta span{font:600 12.5px var(--f);border-radius:9px;padding:7px 11px;cursor:pointer}
+.katie .cta .y{background:var(--ink);color:#fff}
+.katie .cta .n{background:var(--wash);color:var(--ink2)}
+
+/* on-time stamp */
+.stamp{left:596px;bottom:20px;width:132px;height:132px;--r:-12deg;animation-delay:1.25s;border-radius:50%;background:#fff;box-shadow:var(--lift);display:grid;place-items:center}
+.stamp svg{position:absolute;inset:0}
+.stamp .c{text-align:center;color:var(--good);line-height:1}
+.stamp .c b{display:block;font-size:30px;font-weight:900;letter-spacing:-.04em}
+.stamp .c small{font-size:10px;font-weight:700;letter-spacing:.04em}
+
+/* days card */
+.days{right:36px;bottom:36px;width:296px;--r:-2deg;animation-delay:1.4s;background:#fff;border-radius:18px;padding:16px 18px 14px;box-shadow:var(--lift)}
+.days .h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.days .h b{white-space:nowrap;font-size:24px;font-weight:900;letter-spacing:-.035em}
+.days .h span{font-size:12px;color:var(--ink2);text-align:right;line-height:1.3}
+.cal{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:12px}
+.cal i{aspect-ratio:1;border-radius:4px;background:#ebe9f3;position:relative;overflow:hidden}
+.cal i.on{background:var(--violet);animation:pop .4s var(--ease) both}
+.cal i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.days .d{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px}
+
+/* ---- Team strip under the poster ---- */
+.teamstrip{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 20px 18px}
+.trow{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tw{display:flex;align-items:center;gap:12px;min-width:0}
+.tw .tog{margin-left:auto}
+.faces{display:flex}
+.faces i{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-9px;display:grid;place-items:center;color:#fff;font:700 13px var(--f);font-style:normal}
+.faces i:first-child{margin-left:0}
+.tw b{font-size:15px;letter-spacing:-.01em;margin-right:8px}
+.tw small{font-size:12px;color:var(--muted)}
+.steps{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+.st{flex:1;min-width:0;background:var(--wash);border-radius:12px;padding:8px 10px;line-height:1.2}
+.st b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.st span{font-size:11px;color:var(--ink2);white-space:nowrap}
+.st.ok{background:var(--goodbg)}.st.ok b{color:var(--good)}
+.ar{color:#b8b5cc;font-size:13px;flex:none}
+.tots{display:flex;gap:6px;align-items:stretch;padding-left:10px;margin-left:4px;border-left:1px solid var(--line)}
+.tt{border:1px solid var(--line);border-radius:12px;padding:8px 12px;line-height:1.2;white-space:nowrap}
+.tt b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.tt span{font-size:11px;color:var(--ink2)}
+.tt.zero{background:var(--ink);border-color:var(--ink);color:#fff}.tt.zero span{color:#c9c8dc}
+.tt.zero{display:flex;align-items:center;gap:8px}.tt.zero b{font-size:26px}
+.recrow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:0 6px}
+.tog{background:none;border:0;padding:0;font:600 12.5px var(--f);color:var(--violet);cursor:pointer}
+.recrow a{font-size:12.5px;font-weight:600;color:var(--violet);text-decoration:none}
+.receipt{margin-top:10px;font-size:12.5px;color:var(--ink2);display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;grid-template-columns:repeat(3,1fr);gap:4px 28px}
+.receipt.open{display:grid}
+.receipt div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #d9d7e6}
+.receipt div.tot{font-weight:700;color:var(--ink);border:0}
+
+/* ---- Notes ---- */
+.notes{margin-top:34px}
+.notes h3{font-size:15px;margin:0 0 4px}
+.notes>p{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.nt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.n{background:#fff;border:1px dashed #cfcbe3;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;color:var(--ink2)}
+.n b{display:block;color:var(--ink);margin-bottom:4px}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-left:4px}
+.tag.d{background:var(--goodbg);color:var(--good)}.tag.p{background:var(--lav);color:var(--violet)}.tag.o{background:#fdf1e1;color:#a8641c}
+
+@media (prefers-reduced-motion:reduce){.ccol,.stk,.cal i.on{animation:none}.bub q{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h4>Results tab · Version C: Poster</h4><a href="index.html">← All versions</a></div>
+
+  <div class="frame">
+    <div class="bar"><span class="logo"></span><b>28 Litsea</b> / Campaigns / Experience 28 Litsea's Award Winning Body Oil</div>
+    <div class="tabs"><span>Overview</span><span>Creators</span><span>Content</span><span class="on">Results</span><span>Rights</span></div>
+    <div class="page">
+      <div class="phead">
+        <div><h1>Results</h1><p>April 22 to May 21, 2026 · Views read October 28</p></div>
+        <div class="btns"><button class="btn">Download CSV</button><button class="btn p">Share results</button></div>
+      </div>
+
+      <section class="poster" aria-label="Campaign results">
+        <div class="collage" id="collage" aria-hidden="true"></div>
+        <div class="scrim"></div>
+
+        <!-- headline sticker -->
+        <div class="stk head">
+          <p class="kick">5 creators made you</p>
+          <h2><em>18</em><span>pieces of content</span></h2>
+          <p>All about your body oil, all yours to repost, run as ads or put on your site.</p>
+          <div class="mix"><span>8 videos</span><span>4 photos</span><span>1 story</span><span>5 recommendations</span></div>
+        </div>
+
+        <!-- featured stack -->
+        <div class="stk feat">
+          <div class="card b1"><img alt="" src="{{01}}"></div>
+          <div class="card b2"><img alt="" src="{{02}}"></div>
+          <div class="card"><img alt="Samantha's reel" src="{{00}}"><span class="who"><i></i>Samantha · Reel</span></div>
+        </div>
+
+        <!-- views label on the seam -->
+        <div class="stk views">
+          <span class="eye"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+          <div><b id="vcount">2,505</b><small>views on 8 videos, about 313 each</small></div>
+        </div>
+        <div class="stk vfoot">Their usual video gets about 200.<br>Counted by Instagram and TikTok, not stories or photos.</div>
+
+        <!-- comment bubble -->
+        <div class="stk bub">
+          <div class="in">
+            <span class="tag">24 comments saved</span>
+            <div class="who"><i id="cav"></i>Viewer<b>TikTok</b></div>
+            <q id="cq"></q>
+            <div class="pips" id="pips"></div>
+          </div>
+        </div>
+
+        <!-- reactions round sticker -->
+        <div class="stk rx">
+          <b>23</b>
+          <span>likes, comments, shares and saves per 100 views</span>
+          <em>Usually 2 to 6</em>
+        </div>
+
+        <!-- Katie's note -->
+        <div class="stk katie">
+          <div class="hd"><span class="av">K</span><div><b>Katie, Benable</b><small>Your campaign manager</small></div></div>
+          Samantha's reel got 64 comments, more than any other post. She'd be a good pick to ask for ad rights. I can set that up if you'd like.
+          <div class="cta"><span class="y">Yes, ask Samantha</span><span class="n">Not now</span></div>
+        </div>
+
+        <!-- on-time stamp -->
+        <div class="stk stamp">
+          <svg viewBox="0 0 132 132" aria-hidden="true">
+            <defs><path id="ring" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+            <circle cx="66" cy="66" r="60" fill="none" stroke="#178a60" stroke-width="2"/>
+            <circle cx="66" cy="66" r="36" fill="none" stroke="#178a60" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text font-family="Inter,sans-serif" font-size="10.5" font-weight="800" letter-spacing="2.2" fill="#178a60"><textPath href="#ring">LIVE ON TIME · LIVE ON TIME · LIVE ON TIME ·</textPath></text>
+          </svg>
+          <div class="c"><b>13/13</b><small>POSTS</small></div>
+        </div>
+
+        <!-- days card -->
+        <div class="stk days">
+          <div class="h"><b>8 posts</b><span>on 6 of 30 days,<br>spread across the month</span></div>
+          <div class="cal" id="cal"></div>
+          <div class="d"><span>Apr 22</span><span>May 6</span><span>May 21</span></div>
+        </div>
+      </section>
+
+      <!-- what our team did -->
+      <div class="teamstrip">
+        <div class="tw">
+          <span class="faces"><i style="background:var(--violet)">K</i><i style="background:#e07aa8">B</i><i style="background:#4f7cf7">+</i></span>
+          <div><b>What our team did</b><small>Katie and the Benable team handled every step, start to finish.</small></div>
+          <button class="tog" id="tog">How we counted the hours ▾</button>
+        </div>
+        <div class="trow">
+          <div class="steps">
+            <div class="st"><b>15</b><span>profiles screened</span></div><span class="ar">›</span>
+            <div class="st"><b>105</b><span>checks run</span></div><span class="ar">›</span>
+            <div class="st"><b>8</b><span>creators invited</span></div><span class="ar">›</span>
+            <div class="st"><b>5</b><span>kits shipped</span></div><span class="ar">›</span>
+            <div class="st"><b>13</b><span>drafts read</span></div><span class="ar">›</span>
+            <div class="st ok"><b>13/13</b><span>live and checked</span></div>
+          </div>
+          <div class="tots">
+            <div class="tt"><b>14 to 16 hrs</b><span>of work, about</span></div>
+            <div class="tt"><b>90 to 140</b><span>messages</span></div>
+            <div class="tt zero"><b>0</b><span>messages<br>you sent</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="receipt" id="receipt">
+        <div><span>15 profiles × 6 min</span><span>1.5 h</span></div>
+        <div><span>105 checks × 2 min</span><span>3.5 h</span></div>
+        <div><span>90 to 140 messages × 3 min</span><span>4.5 to 7 h</span></div>
+        <div><span>13 drafts × 12 min</span><span>2.6 h</span></div>
+        <div><span>5 kits × 20 min</span><span>1.7 h</span></div>
+        <div class="tot"><span>Total 13.8 to 16.3 h</span><span>about 14 to 16</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h3>Notes for Amine</h3>
+    <p>Everything inside the frame is brand-facing copy. These notes are not part of the page. Tags: <span class="tag d">decided</span> <span class="tag p">proposed</span> <span class="tag o">open</span></p>
+    <div class="nt">
+      <div class="n"><b>The idea: one poster <span class="tag p">proposed</span></b>The whole result is one composed cover, above the fold. The creators' content is the background (abundance), and every number is a sticker laid on top of it. Content first, numbers as the bonus, team work in the strip underneath (Tony's order).</div>
+      <div class="n"><b>Collage is real, mostly <span class="tag p">proposed</span></b>All 14 thumbnails are real campaign posts, repeated to fill the tilted wall. The white "recommends" tiles, the story tile and Marina's plain tile are stand-ins: we had no images for recs, the story or Marina's May 19 TikTok.</div>
+      <div class="n"><b>Readability <span class="tag d">decided</span></b>No number sits directly on a photo: every sticker is a white, ink or violet card with its own shadow, and a vignette darkens the edges of the wall.</div>
+      <div class="n"><b>Views benchmark <span class="tag o">open</span></b>"Their usual video gets about 200" is a placeholder, same as version A. Benchmark choice is still open (Julia leans: each creator's last 10 posts).</div>
+      <div class="n"><b>Alive bits <span class="tag p">proposed</span></b>The comment bubble cycles the 3 real viewer comments every 4 seconds; the wall drifts slowly; stickers slap on in sequence on load. All off with reduced motion. Viewer avatars are colored placeholders (no handles).</div>
+      <div class="n"><b>Team strip <span class="tag p">proposed</span></b>Six steps in one line, then hours, messages and "0 messages you sent". The receipt shows the hours math; minutes per step are estimates until Katie logs a real week <span class="tag o">open</span>. The "B" and "+" faces are placeholders for the rest of the team.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+var IMG={v0:'{{00}}',v1:'{{01}}',v2:'{{02}}',v3:'{{03}}',v4:'{{04}}',v5:'{{05}}',v6:'{{06}}',
+  d16:'{{16}}',d17:'{{17}}',d18:'{{18}}',d19:'{{19}}',d20:'{{20}}',d21:'{{21}}',d22:'{{22}}'};
+var IG='var(--ig)',TT='var(--tt)';
+var videos=[['Samantha',460,IG,IMG.v0],['Marina',457,IG,IMG.v1],['Lulu',377,TT,IMG.v2],['Samantha',310,TT,IMG.v3],
+  ['Emma',280,TT,IMG.v4],['Lulu',271,TT,IMG.v5],['Lulu',224,IG,IMG.v6],['Marina',126,TT,null]];
+
+/* collage: every piece, repeated to fill the wall */
+(function(){
+  function vid(v){ return '<div class="ct'+(v[3]?'':' plain')+'">'+(v[3]?'<img alt="" src="'+v[3]+'">':'')+'<span class="nm">'+v[0]+'</span><span class="pl"><i style="background:'+v[2]+'"></i>'+v[1]+' views</span></div>'; }
+  function pic(src,n){ return '<div class="ct"><img alt="" src="'+src+'"><span class="nm">'+n+'</span></div>'; }
+  function rec(n){ return '<div class="ct rec"><b>'+n+' recommends 28 Litsea Body Oil</b><small>Saved to '+n+'\'s Benable page</small><span>On Benable</span></div>'; }
+  function story(){ return '<div class="ct story"><span class="nm">Emma · Story</span></div>'; }
+  var pool=[vid(videos[0]),pic(IMG.d17,'Samantha'),vid(videos[3]),pic(IMG.d18,'Marina'),vid(videos[1]),rec('Lulu'),
+            vid(videos[4]),pic(IMG.d16,'Lulu'),vid(videos[2]),pic(IMG.d19,'Emma'),vid(videos[5]),story(),
+            pic(IMG.d21,'Lulu'),vid(videos[6]),pic(IMG.d22,'Marina'),rec('Samantha'),pic(IMG.d20,'Emma'),vid(videos[7])];
+  var cols=11, per=8, h='', k=0;
+  for(var c=0;c<cols;c++){ h+='<div class="ccol">'; for(var r=0;r<per;r++){ h+=pool[(k*7+3)%pool.length]; k++; } h+='</div>'; }
+  document.getElementById('collage').innerHTML=h;
+})();
+
+/* views count-up */
+(function(){
+  var el=document.getElementById('vcount'), end=2505, i=0, n=45;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  el.textContent='0';
+  setTimeout(function(){ var t=setInterval(function(){ i++; var e=1-Math.pow(1-i/n,3);
+    el.textContent=Math.round(end*e).toLocaleString('en-US'); if(i>=n){ clearInterval(t); el.textContent='2,505'; } },30); },500);
+})();
+
+/* comment bubble, the 3 real comments */
+(function(){
+  var cs=['Your skin looks so smooth and glowy!! I need to try @28litsea',
+          "Omggg okay. This is the second time I've heard of a body serum this week. I need!!",
+          'The glow is so pretty your skin looks so healthy @28litsea'];
+  var cols=['#f6c1a6','#c7b8f5','#a9d8c4'], q=document.getElementById('cq'), av=document.getElementById('cav'), pips=document.getElementById('pips'), cur=0, t;
+  pips.innerHTML=cs.map(function(_,i){return '<i data-i="'+i+'"></i>';}).join('');
+  function paint(n){ cur=n; q.textContent='"'+cs[n]+'"'; av.style.background=cols[n]; [].forEach.call(pips.children,function(x,i){x.className=i===n?'on':'';}); }
+  function show(n){ q.classList.add('out'); setTimeout(function(){ paint(n); q.classList.remove('out'); },350); }
+  paint(0);
+  pips.addEventListener('click',function(e){ if(e.target.dataset.i){ clearInterval(t); show(+e.target.dataset.i); } });
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setTimeout(function(){ show(1); t=setInterval(function(){ show((cur+1)%cs.length); },4000); },4600);
+})();
+
+/* 30-day calendar, real dates */
+(function(){
+  var on={0:IMG.d17,10:IMG.d18,18:IMG.d16,20:IMG.d21,27:null,29:IMG.d20}, h='', n=0;
+  for(var d=0;d<30;d++){ if(d in on){ h+='<i class="on" style="animation-delay:'+(1.6+n*.12)+'s">'+(on[d]?'<img alt="" src="'+on[d]+'">':'')+'</i>'; n++; } else h+='<i></i>'; }
+  document.getElementById('cal').innerHTML=h;
+})();
+
+document.getElementById('tog').onclick=function(){ var r=document.getElementById('receipt'); r.classList.toggle('open'); this.textContent=r.classList.contains('open')?'How we counted the hours ▴':'How we counted the hours ▾'; };
+</script>
+</body>
+</html>

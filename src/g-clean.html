@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results tab, Clean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f6fa; --paper:#fff; --ink:#161a35; --ink2:#3d4163; --muted:#7a7d96; --faint:#a3a5b8;
+  --line:#e7e6f0; --line2:#efeef5; --wash:#f8f8fb;
+  --violet:#5035e3; --lav:#efeafe; --grey:#d4d3de;
+  --good:#178a60; --goodbg:#e4f5ec; --ig:#e1306c; --tt:#161a35;
+  --f:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.top h4{margin:0;font-size:14px;color:var(--muted);font-weight:600}
+.top a{font-size:13px;color:var(--violet);font-weight:600;text-decoration:none}
+
+/* ---- Brand Portal frame ---- */
+.frame{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(22,26,53,.04),0 24px 48px -32px rgba(22,26,53,.18);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:16px 40px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.bar b{color:var(--ink);font-weight:600}
+.logo{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#4f7cf7,#8b5cf6 55%,#e07aa8);flex:none}
+.tabs{display:flex;gap:32px;padding:0 40px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.tabs span{padding:14px 0}
+.tabs .on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--violet)}
+.page{padding:36px 40px 48px}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+.phead h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.phead p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:8px}
+.btn{font:600 13px var(--f);padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--violet);color:#fff;border-color:var(--violet)}
+
+/* ---- Summary banner ---- */
+.banner{display:grid;grid-template-columns:1fr 1px 1fr;gap:32px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:22px 28px;background:var(--wash)}
+.banner .vr{align-self:stretch;background:var(--line)}
+.sum{font-size:17px;line-height:1.55;color:var(--ink);font-weight:500;letter-spacing:-.005em;margin:0}
+.sum b{font-weight:700}
+.ok{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--good)}
+.ok i{width:6px;height:6px;border-radius:50%;background:var(--good)}
+.katie{display:flex;gap:14px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--violet);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center;flex:none}
+.katie p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.katie .by{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.katie .by a{color:var(--violet);font-weight:600;text-decoration:none;margin-left:12px}
+
+/* ---- Sections ---- */
+.sec{margin-top:44px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.sh h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.005em}
+.sh .meta{font-size:13px;color:var(--muted)}
+.sh .meta a{color:var(--violet);font-weight:600;text-decoration:none;margin-left:14px}
+
+/* Top posts */
+.posts{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.post{min-width:0;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.post.in{opacity:1;transform:none}
+.thumb{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#eceaf3}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .plain{position:absolute;inset:0;display:grid;place-items:center;background:var(--wash);border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--muted)}
+.rk{position:absolute;left:8px;top:8px;min-width:22px;height:22px;padding:0 6px;border-radius:6px;background:rgba(255,255,255,.95);font-size:11.5px;font-weight:700;display:grid;place-items:center;color:var(--ink)}
+.seam{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;background:var(--violet);color:#fff;font-size:10.5px;font-weight:600;border-radius:999px;padding:3px 8px}
+.pm{margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.pm .v{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.pm .v small{font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:3px}
+.pn{margin-top:2px;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pn i{width:6px;height:6px;border-radius:50%;flex:none}
+.pn .pf{color:var(--muted);margin-left:auto;font-size:11.5px}
+.pbar{margin-top:8px;height:3px;border-radius:2px;background:var(--line2);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--violet);border-radius:2px;transition:width 1s var(--ease)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px}
+.kpi{padding:22px 24px 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:230px}
+.kpi:first-child{border-left:0}
+.kl{font-size:13px;font-weight:600;color:var(--ink2)}
+.kv{font-size:36px;font-weight:700;letter-spacing:-.035em;margin:10px 0 6px;line-height:1}
+.kv small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-left:4px}
+.kd{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0}
+.bench{margin-top:auto;padding-top:18px;display:grid;gap:8px}
+.br{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12px;color:var(--ink2);align-items:center}
+.br b{font-weight:600;color:var(--ink);text-align:right}
+.br .t{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line2);overflow:hidden}
+.br .t i{display:block;height:100%;width:0;border-radius:2px;background:var(--violet);transition:width 1.1s var(--ease)}
+.br.g{color:var(--muted)} .br.g b{color:var(--muted);font-weight:500} .br.g .t i{background:var(--grey)}
+.br.k .t i{background:var(--good)}
+.klink{font-size:12px;font-weight:600;color:var(--violet);text-decoration:none}
+
+/* Day strip */
+.days{border:1px solid var(--line);border-radius:12px;padding:20px 24px 16px}
+.strip{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;align-items:end;height:72px}
+.dy{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;min-width:0}
+.dy .tk{width:100%;height:6px;border-radius:2px;background:var(--line2);flex:none}
+.dy.on .tk{background:var(--violet)}
+.dy .th{width:26px;height:46px;border-radius:4px;overflow:hidden;background:var(--wash);border:1px solid var(--line);flex:none;max-height:0;opacity:0;transition:max-height .5s var(--ease),opacity .5s}
+.dy .th .pl{width:100%;height:100%;display:grid;place-items:center}.dy .th .pl i{width:5px;height:5px;border-radius:50%;background:var(--tt)}
+.dy .th img{width:100%;height:100%;object-fit:cover;display:block}
+.dy .th.in{max-height:48px;opacity:1}
+.dy.dbl .th{width:22px;height:39px}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:8px}
+
+/* Bottom: team + comments */
+.two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:0 0 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
+td:first-child{color:var(--ink);font-weight:500}
+th.r,td.r{text-align:right}
+td.r{font-variant-numeric:tabular-nums}
+td .rate{color:var(--faint)}
+tr.tot td{border-bottom:0;border-top:1px solid var(--ink);padding-top:14px;color:var(--ink);font-weight:700}
+tr.tot td .rate{font-weight:500;color:var(--muted)}
+.facts{display:flex;gap:0;margin-top:18px;border:1px solid var(--line);border-radius:10px}
+.facts div{flex:1;padding:12px 16px;border-left:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.4}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:2px}
+.facts .z b{color:var(--violet)}
+.crew{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.crew .av{width:24px;height:24px;font-size:11px}
+
+.cms{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cms li{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line2);opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.cms li.in{opacity:1;transform:none}
+.cav{width:28px;height:28px;border-radius:50%;flex:none;background:var(--wash);border:1px solid var(--line);display:grid;place-items:center}
+.cav i{width:8px;height:8px;border-radius:50%;background:var(--tt)}
+.cms .who{font-size:12px;color:var(--muted);margin-bottom:4px}
+.cms .who b{color:var(--ink);font-weight:600}
+.cms q{quotes:none;display:block;font-size:14px;line-height:1.5;color:var(--ink)}
+.cms q em{font-style:normal;color:var(--violet);font-weight:500}
+
+/* Notes (outside the frame) */
+.notes{margin-top:34px}
+.notes h3{font-size:15px;margin:0 0 4px}
+.notes>p{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.nt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.n{background:#fff;border:1px dashed #cfcbe3;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.5;color:var(--ink2)}
+.n b{display:block;color:var(--ink);margin-bottom:4px}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-left:4px}
+.tag.d{background:var(--goodbg);color:var(--good)}.tag.p{background:var(--lav);color:var(--violet)}.tag.o{background:#fdf1e1;color:#a8641c}
+
+@media (max-width:980px){
+  .banner{grid-template-columns:1fr}.banner .vr{display:none}
+  .posts{grid-template-columns:repeat(4,1fr)}
+  .kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .two{grid-template-columns:1fr}.nt{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h4>Results tab · Version G: Clean</h4><a href="index.html">← All versions</a></div>
+
+  <div class="frame">
+    <div class="bar"><span class="logo"></span><b>28 Litsea</b> / Campaigns / Experience 28 Litsea's Award Winning Body Oil</div>
+    <div class="tabs"><span>Overview</span><span>Creators</span><span>Content</span><span class="on">Results</span><span>Rights</span></div>
+    <div class="page">
+      <div class="phead">
+        <div><h1>Results</h1><p>April 22 to May 21, 2026 · Views read October 28</p></div>
+        <div class="btns"><button class="btn">Download CSV</button><button class="btn p">Share results</button></div>
+      </div>
+
+      <!-- Summary + Katie -->
+      <div class="banner">
+        <div>
+          <p class="sum">Five creators made <b>18 pieces</b> for you: 8 videos, 4 photos, 1 story and 5 Benable recommendations.</p>
+          <span class="ok"><i></i>13 of 13 posts went live on time</span>
+        </div>
+        <div class="vr"></div>
+        <div class="katie">
+          <span class="av">K</span>
+          <div>
+            <p>Samantha's reel got 64 comments, more than any other post. She'd be a good pick to ask for ad rights. I can set that up if you'd like.</p>
+            <span class="by">Katie, Benable<a href="#">Yes, ask Samantha</a></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top posts -->
+      <section class="sec">
+        <div class="sh"><h2>Top posts</h2><span class="meta">8 videos, ranked by views<a href="#">See all 18 in Content →</a></span></div>
+        <div class="posts" id="posts"></div>
+      </section>
+
+      <!-- KPIs -->
+      <section class="sec">
+        <div class="sh"><h2>Performance</h2><span class="meta">Reported by Instagram and TikTok</span></div>
+        <div class="kpis">
+          <div class="kpi">
+            <span class="kl">Views</span>
+            <div class="kv num">2,505</div>
+            <p class="kd">Plays on 8 videos, about 313 each. Stories and photos are not counted.</p>
+            <div class="bench">
+              <div class="br"><span>Per video, this campaign</span><b class="num">313</b><div class="t"><i data-w="100"></i></div></div>
+              <div class="br g"><span>Their usual video</span><b class="num">200</b><div class="t"><i data-w="64"></i></div></div>
+            </div>
+          </div>
+          <div class="kpi">
+            <span class="kl">Reactions per 100 views</span>
+            <div class="kv num">23</div>
+            <p class="kd">Likes, comments, shares and saves, divided by views, times 100.</p>
+            <div class="bench">
+              <div class="br"><span>This campaign</span><b class="num">23</b><div class="t"><i data-w="92"></i></div></div>
+              <div class="br g"><span>Short videos usually</span><b class="num">2 to 6</b><div class="t"><i data-w="24"></i></div></div>
+            </div>
+          </div>
+          <div class="kpi">
+            <span class="kl">Posts live on time</span>
+            <div class="kv num">13<small>of 13</small></div>
+            <p class="kd">Posts that went live by their due date, each checked by our team.</p>
+            <div class="bench">
+              <div class="br k"><span>On time</span><b class="num">100%</b><div class="t"><i data-w="100"></i></div></div>
+            </div>
+          </div>
+          <div class="kpi">
+            <span class="kl">Comments saved</span>
+            <div class="kv num">24</div>
+            <p class="kd">Real comments from viewers, kept for you to read or quote.</p>
+            <div class="bench"><a class="klink" href="#comments">Read three of them below ↓</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Day strip -->
+      <section class="sec">
+        <div class="sh"><h2>Posting days</h2><span class="meta"><b style="color:var(--ink);font-weight:600">8 posts on 6 of 30 days</b>, on the creators' own schedules</span></div>
+        <div class="days">
+          <div class="strip" id="strip"></div>
+          <div class="axis"><span>Apr 22</span><span>May 1</span><span>May 11</span><span>May 21</span></div>
+        </div>
+      </section>
+
+      <!-- Team + comments -->
+      <div class="sec two">
+        <section>
+          <div class="sh"><h2>What our team did</h2><span class="meta">Hours are an estimate</span></div>
+          <table>
+            <thead><tr><th>Step</th><th class="r">Count</th><th class="r">Time each</th><th class="r">Time</th></tr></thead>
+            <tbody>
+              <tr><td>Screened creator profiles</td><td class="r">15</td><td class="r"><span class="rate">6 min</span></td><td class="r">1.5 h</td></tr>
+              <tr><td>Ran checks, 7 per creator</td><td class="r">105</td><td class="r"><span class="rate">2 min</span></td><td class="r">3.5 h</td></tr>
+              <tr><td>Messages and follow-ups</td><td class="r">90 to 140</td><td class="r"><span class="rate">3 min</span></td><td class="r">4.5 to 7 h</td></tr>
+              <tr><td>Read drafts against your brief</td><td class="r">13</td><td class="r"><span class="rate">12 min</span></td><td class="r">2.6 h</td></tr>
+              <tr><td>Packed and shipped kits</td><td class="r">5</td><td class="r"><span class="rate">20 min</span></td><td class="r">1.7 h</td></tr>
+              <tr class="tot"><td>Total</td><td class="r"></td><td class="r" colspan="2"><span class="rate">13.8 to 16.3 h,</span> about 14 to 16 hours</td></tr>
+            </tbody>
+          </table>
+          <div class="facts">
+            <div><b class="num">8</b>creators invited</div>
+            <div><b class="num">13 of 13</b>posts checked once live</div>
+            <div class="z"><b class="num">0</b>messages you had to send</div>
+          </div>
+          <div class="crew"><span class="av">K</span>Katie and the Benable team handled every step.</div>
+        </section>
+
+        <section id="comments">
+          <div class="sh"><h2>What viewers said</h2><span class="meta">24 saved<a href="#">See all →</a></span></div>
+          <ul class="cms" id="cms"></ul>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="notes">
+    <h3>Notes for Amine</h3>
+    <p>Everything inside the frame is brand-facing copy. These notes are not part of the page. Tags: <span class="tag d">decided</span> <span class="tag p">proposed</span> <span class="tag o">open</span></p>
+    <div class="nt">
+      <div class="n"><b>Idea: the calm, Sprout-style page <span class="tag p">proposed</span></b>The safe fallback. Mostly white, hairlines, one accent (violet) for our numbers only. No cards on cards, no decoration. Order follows Tony: summary, content first, numbers, then our work <span class="tag d">decided</span>.</div>
+      <div class="n"><b>Top posts <span class="tag p">proposed</span></b>All 8 videos ranked by real views, with a thin bar relative to #1. Marina's TikTok (126) has no thumbnail, so it shows a plain tile. The "64 comments" pill sits on Samantha's IG reel, matching Katie's note.</div>
+      <div class="n"><b>KPI row <span class="tag p">proposed</span></b>Each cell: label, number, one-line definition (Brandwatch style) and Sprout's two bars, ours violet, typical grey. <b style="display:inline">"Their usual video: 200" is a placeholder</b>, the views benchmark is still open <span class="tag o">open</span>. "2 to 6" is the published short-video range.</div>
+      <div class="n"><b>Posting days <span class="tag d">decided</span></b>Slim 30-day strip with real dates; thumbnails rise onto their day. May 19 (Marina's TikTok) has no thumbnail, so it shows a plain frame with a TikTok dot.</div>
+      <div class="n"><b>Team table <span class="tag p">proposed</span></b>The hours receipt as a real table: step, count, minutes each, time, total. Minutes per step are estimates until Katie logs a real week <span class="tag o">open</span>. Invites and live checks have no minutes, so they sit in the facts row.</div>
+      <div class="n"><b>Comments and what's left out</b>The three real comments, all "Viewer on TikTok", no handles. No cost per view, earned media value, clicks or comparisons to other Benable campaigns <span class="tag d">decided</span>.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+var IMG = {v0:'{{00}}',v1:'{{01}}',v2:'{{02}}',v3:'{{03}}',v4:'{{04}}',v5:'{{05}}',v6:'{{06}}',
+  d16:'{{16}}',d17:'{{17}}',d18:'{{18}}',d19:'{{19}}',d20:'{{20}}',d21:'{{21}}',d22:'{{22}}'};
+var IG='var(--ig)', TT='var(--tt)';
+var videos = [
+  ['Samantha',460,IG,'Instagram',IMG.v0],['Marina',457,IG,'Instagram',IMG.v1],['Lulu',377,TT,'TikTok',IMG.v2],['Samantha',310,TT,'TikTok',IMG.v3],
+  ['Emma',280,TT,'TikTok',IMG.v4],['Lulu',271,TT,'TikTok',IMG.v5],['Lulu',224,IG,'Instagram',IMG.v6],['Marina',126,TT,'TikTok',null]
+];
+
+/* Top posts */
+(function(){
+  var h='';
+  videos.forEach(function(v,i){
+    h+='<div class="post"><div class="thumb">'+(v[4]?'<img alt="" src="'+v[4]+'">':'<div class="plain">TikTok video</div>')+
+       '<span class="rk">'+(i+1)+'</span>'+(i===0?'<span class="seam">64 comments</span>':'')+'</div>'+
+       '<div class="pm"><span class="v num">'+v[1]+'<small>views</small></span></div>'+
+       '<div class="pn"><i style="background:'+v[2]+'"></i>'+v[0]+'<span class="pf">'+v[3]+'</span></div>'+
+       '<div class="pbar"><i data-w="'+(v[1]/460*100).toFixed(1)+'"></i></div></div>';
+  });
+  document.getElementById('posts').innerHTML=h;
+})();
+
+/* Day strip, real dates */
+(function(){
+  var start=Date.parse('2026-04-22T00:00:00Z');
+  var posts=[['2026-04-22',IMG.d17],['2026-05-02',IMG.d18],['2026-05-10',IMG.d16],['2026-05-10',IMG.d19],['2026-05-12',IMG.d21],['2026-05-12',IMG.d22],['2026-05-19',null],['2026-05-21',IMG.d20]];
+  var by={}; posts.forEach(function(p){ var d=Math.round((Date.parse(p[0]+'T00:00:00Z')-start)/864e5); (by[d]=by[d]||[]).push(p[1]); });
+  var h=''; for(var d=0;d<30;d++){ var l=by[d]||[];
+    h+='<div class="dy'+(l.length?' on':'')+(l.length>1?' dbl':'')+'">';
+    if(l.length>1){ h+='<div style="display:flex;gap:2px">'; l.forEach(function(s){ h+='<div class="th">'+(s?'<img alt="" src="'+s+'">':'<span class="pl"><i></i></span>')+'</div>'; }); h+='</div>'; }
+    else l.forEach(function(s){ h+='<div class="th">'+(s?'<img alt="" src="'+s+'">':'<span class="pl"><i></i></span>')+'</div>'; });
+    h+='<div class="tk"></div></div>'; }
+  document.getElementById('strip').innerHTML=h;
+})();
+
+/* Comments */
+(function(){
+  var cs=['Your skin looks so smooth and glowy!! I need to try <em>@28litsea</em>',
+          "Omggg okay. This is the second time I've heard of a body serum this week. I need!!",
+          'The glow is so pretty your skin looks so healthy <em>@28litsea</em>'];
+  document.getElementById('cms').innerHTML=cs.map(function(c){
+    return '<li><span class="cav"><i></i></span><div><div class="who"><b>Viewer</b> on TikTok</div><q>"'+c+'"</q></div></li>'; }).join('');
+})();
+
+/* Reveal: on scroll, with a load fallback so the final state is always visible */
+(function(){
+  function run(root){
+    root.querySelectorAll('.post,.cms li').forEach(function(el,i){ setTimeout(function(){ el.classList.add('in'); }, 60*(i%8)); });
+    root.querySelectorAll('[data-w]').forEach(function(b){ b.style.width=b.dataset.w+'%'; });
+    root.querySelectorAll('.th').forEach(function(t,i){ setTimeout(function(){ t.classList.add('in'); }, 60*i); });
+  }
+  var secs=document.querySelectorAll('.sec');
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ obs.unobserve(e.target); run(e.target); } }); },{threshold:.25});
+    secs.forEach(function(s){ obs.observe(s); });
+  }
+  setTimeout(function(){ secs.forEach(run); }, 1400);
+})();
+</script>
+</body>
+</html>
